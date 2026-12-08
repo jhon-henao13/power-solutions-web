@@ -5,6 +5,7 @@ import TrustedBrands from "./components/TrustedBrands";
 import TurnkeyProcess from "./components/TurnkeyProcess";
 import SolutionsCatalog from "./components/SolutionsCatalog";
 import CriticalSectors from "./components/CriticalSectors";
+import TechAlliances from "./components/TechAlliances";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 
@@ -30,6 +31,7 @@ export default function App() {
           onSelectSolution={(sol) => scrollToQuote({ solucion: sol })}
         />
         <CriticalSectors onSelectSector={(preset) => scrollToQuote(preset)} />
+        <TechAlliances />
       </main>
       <Footer onQuoteClick={() => scrollToQuote()} />
       <WhatsAppButton />

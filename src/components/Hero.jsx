@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronDown, ShieldCheck, CheckCircle2 } from "lucide-react";
 import heroBg from "../assets/background-hero.png";
 
-export default function Hero({ formRef, selectedSolution, quotePreset }) {
+export default function Hero({ formRef, quotePreset }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
@@ -41,13 +41,6 @@ export default function Hero({ formRef, selectedSolution, quotePreset }) {
     return quoteData.etapa;
   };
 
-  useEffect(() => {
-    if (selectedSolution) {
-      setQuoteData((prev) => ({ ...prev, solucion: selectedSolution }));
-      setStep(1);
-      setSubmitted(false);
-    }
-  }, [selectedSolution]);
 
   useEffect(() => {
     if (quotePreset && Object.keys(quotePreset).length > 0) {
