@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+/* Corte diagonal exacto del fondo izquierdo del Hero */
+.hero-diagonal-overlay {
+  clip-path: polygon(0 0, 61% 0, 49% 100%, 0% 100%);
+}
+
+@media (max-width: 1024px) {
+  .hero-diagonal-overlay {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
