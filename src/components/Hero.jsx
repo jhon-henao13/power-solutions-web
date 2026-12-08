@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronDown, ShieldCheck, CheckCircle2 } from "lucide-react";
 import heroBg from "../assets/background-hero.png";
 
-export default function Hero({ formRef }) {
+export default function Hero({ formRef, selectedSolution, quotePreset }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
@@ -40,6 +40,22 @@ export default function Hero({ formRef }) {
     if (quoteData.etapa === "En obra / Licitación") return "Obra nueva / Expansión";
     return quoteData.etapa;
   };
+
+  useEffect(() => {
+    if (selectedSolution) {
+      setQuoteData((prev) => ({ ...prev, solucion: selectedSolution }));
+      setStep(1);
+      setSubmitted(false);
+    }
+  }, [selectedSolution]);
+
+  useEffect(() => {
+    if (quotePreset && Object.keys(quotePreset).length > 0) {
+      setQuoteData((prev) => ({ ...prev, ...quotePreset }));
+      setStep(1);
+      setSubmitted(false);
+    }
+  }, [quotePreset]);
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-[#0A1329] pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center">

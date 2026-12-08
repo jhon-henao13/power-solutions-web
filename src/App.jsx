@@ -4,16 +4,17 @@ import Hero from "./components/Hero";
 import TrustedBrands from "./components/TrustedBrands";
 import TurnkeyProcess from "./components/TurnkeyProcess";
 import SolutionsCatalog from "./components/SolutionsCatalog";
+import CriticalSectors from "./components/CriticalSectors";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 
 export default function App() {
   const quoteFormRef = useRef(null);
-  const [selectedSolution, setSelectedSolution] = useState("");
+  const [quotePreset, setQuotePreset] = useState(null);
 
-  const scrollToQuote = (solution = "") => {
-    if (solution) {
-      setSelectedSolution(solution);
+  const scrollToQuote = (preset = null) => {
+    if (preset) {
+      setQuotePreset({ ...preset });
     }
     quoteFormRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
@@ -22,10 +23,13 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#0A1329]">
       <Navbar onQuoteClick={() => scrollToQuote()} />
       <main className="flex-1">
-        <Hero formRef={quoteFormRef} selectedSolution={selectedSolution} />
+        <Hero formRef={quoteFormRef} quotePreset={quotePreset} />
         <TrustedBrands />
         <TurnkeyProcess onQuoteClick={() => scrollToQuote()} />
-        <SolutionsCatalog onSelectSolution={(sol) => scrollToQuote(sol)} />
+        <SolutionsCatalog
+          onSelectSolution={(sol) => scrollToQuote({ solucion: sol })}
+        />
+        <CriticalSectors onSelectSector={(preset) => scrollToQuote(preset)} />
       </main>
       <Footer onQuoteClick={() => scrollToQuote()} />
       <WhatsAppButton />
