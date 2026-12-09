@@ -1,174 +1,132 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, ArrowUpRight, ShieldCheck } from "lucide-react";
 import logoWidth from "../assets/logo-width.png";
 
 export default function Footer({ onQuoteClick }) {
   const currentYear = new Date().getFullYear();
 
-  const navigationLinks = [
-    { label: "Llave en Mano", href: "#llave-en-mano" },
-    { label: "Equipos (Plantas y UPS)", href: "#equipos" },
-    { label: "Sectores Críticos", href: "#sectores" },
-    { label: "Alianzas y Clientes", href: "#alianzas" },
-  ];
-
-  const solutionsLinks = [
-    "Plantas de Emergencia (20–3,600 kW)",
-    "UPS Industriales y Respaldo Crítico",
-    "Ingeniería e Instalación Llave en Mano",
-    "Financiamiento y Leasing Operativo",
-  ];
+  const whatsappUrl = `https://wa.me/525516865241?text=${encodeURIComponent(
+    "Hola Power Solutions, quiero cotizar un proyecto eléctrico y recibir respuesta en menos de 1 hora."
+  )}`;
 
   return (
-    <footer className="relative bg-[#0A1329] text-slate-300 border-t border-white/10 overflow-hidden">
-      {/* Resplandor decorativo sutil */}
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[220px] bg-[#0E1A35] blur-3xl opacity-80" />
+    <footer className="relative text-white overflow-hidden">
+      {/* ================= BLOQUE SUPERIOR CTA (GRID OSCURO) ================= */}
+      <div
+        className="relative bg-[#0B1733] py-20 sm:py-24 lg:py-28 border-t border-white/10 overflow-hidden"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)
+          `,
+          backgroundSize: "44px 44px",
+        }}
+      >
+        {/* Viñeta radial para profundidad y foco central */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,23,51,0.18)_0%,rgba(6,13,29,0.72)_100%)]" />
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* Bloque superior CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-[#0E1A35]/90 border border-white/10 rounded-3xl p-6 sm:p-8 mb-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-xl"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7"
         >
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#F87171]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D11D27]" />
-              <span>Respuesta técnica en menos de 1 hora</span>
-            </div>
-            <h2 className="text-2xl sm:text-[28px] font-extrabold text-white tracking-tight leading-snug">
-              ¿Listo para asegurar continuidad eléctrica sin retrasos<span className="text-[#D11D27]">?</span>
-            </h2>
-            <p className="text-sm text-slate-300">
-              Cálculo de carga, suministro con stock en 6 días e instalación llave en mano con cobertura nacional.
-            </p>
-          </div>
+          <h2 className="text-[32px] sm:text-[44px] lg:text-[50px] font-extrabold text-white tracking-[-0.025em] leading-[1.09]">
+            Asegura la continuidad eléctrica de tu próximo proyecto
+            <span className="text-[#D11D27]">.</span>
+          </h2>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-1">
             <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
               type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
               onClick={onQuoteClick}
-              className="bg-[#D11D27] hover:bg-[#B3151E] text-white font-bold text-[13.5px] px-6 py-3.5 rounded-full inline-flex items-center gap-2 shadow-lg shadow-[#D11D27]/25 transition-colors cursor-pointer"
+              className="bg-[#D11D27] hover:bg-[#B81620] text-white font-bold text-[13.5px] sm:text-[14px] px-7 py-3.5 rounded-full shadow-[0_12px_28px_-6px_rgba(209,29,39,0.5)] transition-colors cursor-pointer"
             >
-              <span>Cotizar Proyecto</span>
-              <ArrowUpRight className="w-4 h-4" />
+              Cotizar proyecto
             </motion.button>
 
-            <a
-              href="tel:5516865241"
-              className="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-[13.5px] px-5 py-3.5 rounded-full inline-flex items-center gap-2 transition-colors"
+            <motion.a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-slate-100 font-semibold text-[13.5px] sm:text-[14px] px-6 py-3.5 rounded-full transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#F87171]" />
-              <span>55 1686 5241</span>
-            </a>
+              WhatsApp · Respuesta &lt; 1 hr
+            </motion.a>
           </div>
         </motion.div>
+      </div>
 
-        {/* Grid principal de 4 columnas */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Columna 1: Marca */}
-          <div className="lg:col-span-4 space-y-4">
-            <a href="#" className="inline-block bg-white/95 px-3.5 py-2 rounded-xl">
-              <img
-                src={logoWidth}
-                alt="Power Solutions"
-                className="h-8 w-auto object-contain"
-              />
-            </a>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              15 años respaldando infraestructura crítica con +100 MW instalados en plantas de emergencia, UPS industriales y proyectos eléctricos llave en mano.
-            </p>
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Stock en 6 días • Cobertura Nacional</span>
+      {/* ================= FRANJA INFERIOR CORPORATIVA ================= */}
+      <div className="bg-[#060E21] pt-11 pb-8 border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-10 border-b border-white/10 items-start"
+          >
+            {/* Logo */}
+            <div className="md:col-span-5 flex items-center">
+              <a href="#" className="inline-flex items-center group">
+                <img
+                  src={logoWidth}
+                  alt="Power Solutions"
+                  className="h-9 sm:h-10 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
+                />
+              </a>
             </div>
-          </div>
 
-          {/* Columna 2: Navegación */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-              Navegación
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {navigationLinks.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D11D27] opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Oficina Corporativa */}
+            <div className="md:col-span-4 space-y-2 text-[12.5px] sm:text-[13px]">
+              <h3 className="font-bold text-white tracking-tight">
+                Oficina Corporativa
+              </h3>
+              <p className="text-slate-400 leading-relaxed">
+                Capital Reforma, Torre B, Piso 10
+                <br />
+                Av. Paseo de la Reforma 250, Col. Juárez, CDMX, C.P.
+                <br />
+                06600
+              </p>
+            </div>
 
-          {/* Columna 3: Soluciones */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-              Soluciones
-            </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
-              {solutionsLinks.map((solution) => (
-                <li key={solution} className="leading-snug">
-                  <button
-                    type="button"
-                    onClick={onQuoteClick}
-                    className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer"
-                  >
-                    {solution}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Columna 4: Contacto */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-              Contacto
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li>
+            {/* Contacto Directo */}
+            <div className="md:col-span-3 space-y-2 text-[12.5px] sm:text-[13px]">
+              <h3 className="font-bold text-white tracking-tight">
+                Contacto Directo
+              </h3>
+              <div className="space-y-1 text-slate-400">
                 <a
                   href="tel:5516865241"
-                  className="flex items-start gap-2.5 text-slate-300 hover:text-white transition-colors"
+                  className="block hover:text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#D11D27] shrink-0 mt-0.5" />
-                  <span className="font-semibold">55 1686 5241</span>
+                  55 1686 5241
                 </a>
-              </li>
-              <li>
                 <a
-                  href="mailto:ingenieria@powersolutions.com"
-                  className="flex items-start gap-2.5 text-slate-300 hover:text-white transition-colors break-all"
+                  href="mailto:ventasmx@peepower.com.mx"
+                  className="block hover:text-white transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-[#D11D27] shrink-0 mt-0.5" />
-                  <span>ingenieria@powersolutions.com</span>
+                  ventasmx@peepower.com.mx
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5 text-slate-400">
-                <MapPin className="w-4 h-4 text-[#D11D27] shrink-0 mt-0.5" />
-                <span>Cobertura Nacional</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+              </div>
+            </div>
+          </motion.div>
 
-        {/* Barra inferior legal */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {currentYear} Power Solutions. Todos los derechos reservados.</p>
-          <div className="flex items-center gap-6">
-            <a href="#privacidad" className="hover:text-white transition-colors">
+          {/* Barra Legal Inferior */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11.5px] text-slate-400">
+            <p>© {currentYear} Power Solutions. Todos los derechos reservados.</p>
+
+            <a
+              href="#aviso-de-privacidad"
+              className="hover:text-white underline underline-offset-4 decoration-slate-600 hover:decoration-white transition-colors"
+            >
               Aviso de Privacidad
-            </a>
-            <a href="#terminos" className="hover:text-white transition-colors">
-              Términos y Condiciones
             </a>
           </div>
         </div>
