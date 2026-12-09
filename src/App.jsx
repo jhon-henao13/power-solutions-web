@@ -7,6 +7,7 @@ import SolutionsCatalog from "./components/SolutionsCatalog";
 import CriticalSectors from "./components/CriticalSectors";
 import TechAlliances from "./components/TechAlliances";
 import FinancingBanner from "./components/FinancingBanner";
+import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 
@@ -34,6 +35,7 @@ export default function App() {
         <CriticalSectors onSelectSector={(preset) => scrollToQuote(preset)} />
         <TechAlliances />
         <FinancingBanner onQuoteClick={() => scrollToQuote()} />
+        <FAQ />
       </main>
       <Footer onQuoteClick={() => scrollToQuote()} />
       <WhatsAppButton />
