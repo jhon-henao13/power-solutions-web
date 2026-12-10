@@ -130,8 +130,8 @@ function SectorCard({ item, onSelectSector, className = "", index = 0 }) {
       <div
         className={`absolute inset-0 transition-opacity duration-300 ${
           isCompact
-            ? "bg-gradient-to-r from-[#0A1329]/92 via-[#0A1329]/75 to-[#0A1329]/45 group-hover:from-[#0A1329]/95"
-            : "bg-gradient-to-t from-[#0A1329]/95 via-[#0A1329]/55 to-[#0A1329]/20 group-hover:via-[#0A1329]/65"
+            ? "bg-gradient-to-r from-[#0A1329]/90 via-[#0A1329]/40 to-[#0A1329]/25 group-hover:via-[#0A1329]/60"
+            : "bg-gradient-to-t from-[#0A1329]/95 via-[#0A1329]/50 to-[#0A1329]/20 group-hover:via-[#0A1329]/65"
         }`}
       />
 

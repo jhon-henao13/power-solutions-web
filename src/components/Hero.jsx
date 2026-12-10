@@ -123,7 +123,7 @@ export default function Hero({ formRef, quotePreset }) {
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 w-full max-w-[475px] mx-auto lg:ml-auto"
           >
-            <div className="bg-white rounded-[26px] p-6 sm:p-8 shadow-card border border-slate-100">
+            <div className="bg-white/20 backdrop-blur-sm rounded-[26px] p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.55)] border border-white/60 ring-1 ring-inset ring-white/40">
               <AnimatePresence mode="wait">
                 {submitted ? (
                   /* ESTADO DE CONFIRMACIÓN */
@@ -171,7 +171,7 @@ export default function Hero({ formRef, quotePreset }) {
                       </span>
                     </div>
 
-                    <h2 className="text-[24px] sm:text-[26px] font-extrabold text-[#0E1A35] tracking-tight leading-tight">
+                    <h2 className="text-[24px] sm:text-[26px] font-extrabold text-white !tracking-wide leading-tight">
                       Cotiza tu proyecto
                     </h2>
 
@@ -191,7 +191,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2.5 px-3 rounded-full text-[11.5px] font-bold transition-all cursor-pointer border ${
                                 active
                                   ? "bg-[#0E1A35] text-white border-[#0E1A35] shadow-xs"
-                                  : "bg-white text-[#1E293B] border-slate-200 hover:border-slate-300"
+                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
@@ -221,7 +221,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2.5 px-2 rounded-2xl text-[11px] font-bold leading-tight whitespace-pre-line transition-all cursor-pointer border ${
                                 active
                                   ? "bg-white text-[#0E1A35] border-[#D11D27] ring-1 ring-[#D11D27]"
-                                  : "bg-white text-[#1E293B] border-slate-200 hover:border-slate-300"
+                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item.label}
@@ -268,7 +268,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2 px-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${
                                 active
                                   ? "bg-[#D11D27] text-white border-[#D11D27]"
-                                  : "bg-white text-[#1E293B] border-slate-200 hover:border-slate-300"
+                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
@@ -294,7 +294,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border truncate ${
                                 active
                                   ? "bg-[#0E1A35] text-white border-[#0E1A35]"
-                                  : "bg-white text-[#1E293B] border-slate-200 hover:border-slate-300"
+                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
