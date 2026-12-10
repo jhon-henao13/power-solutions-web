@@ -42,7 +42,7 @@ const solutions = [
       },
       {
         label: "Operación México",
-        value: "Diseñados para variaciones de CFE · FP 1.0",
+        value: "Diseñado para respaldo de energía y variaciones de voltaje · FP 1.0",
       },
       {
         label: "Garantía directa",

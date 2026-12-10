@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import TrustedBrands from "./components/TrustedBrands";
 import TurnkeyProcess from "./components/TurnkeyProcess";
 import SolutionsCatalog from "./components/SolutionsCatalog";
+import UpsProtection from "./components/UpsProtection";
 import CriticalSectors from "./components/CriticalSectors";
 import TechAlliances from "./components/TechAlliances";
 import FinancingBanner from "./components/FinancingBanner";
@@ -31,6 +32,9 @@ export default function App() {
         <TurnkeyProcess onQuoteClick={() => scrollToQuote()} />
         <SolutionsCatalog
           onSelectSolution={(sol) => scrollToQuote({ solucion: sol })}
+        />
+        <UpsProtection
+          onQuoteUps={() => scrollToQuote({ solucion: "UPS Industrial" })}
         />
         <CriticalSectors onSelectSector={(preset) => scrollToQuote(preset)} />
         <TechAlliances />
