@@ -48,12 +48,7 @@ const secondaryPartners = [
     placeholderLabel: "+ Subir logo: Schneider Electric",
     logo: schneiderLogo,
   },
-  {
-    id: "victory",
-    name: "Victory",
-    placeholderLabel: "+ Subir logo: Victory",
-    logo: null,
-  },
+  
 ];
 
 const complianceCards = [
@@ -143,13 +138,13 @@ export default function TechAlliances() {
           ))}
         </motion.div>
 
-        {/* Fila 2: 3 Tarjetas Secundarias (Stamford, Schneider Electric, Victory) */}
+        {/* Fila 2: 2 Tarjetas Secundarias (Stamford y Schneider Electric) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-7 sm:mb-8"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-7 sm:mb-8"
         >
           {secondaryPartners.map((item) => {
             const hasLogo = Boolean(item.logo);
