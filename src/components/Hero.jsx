@@ -60,7 +60,7 @@ export default function Hero({ formRef, quotePreset }) {
       {/* Overlay oscuro general derecho */}
       <div className="absolute inset-0 bg-[#0A1329]/55" />
       {/* Overlay azul marino profundo con corte diagonal izquierdo */}
-      <div className="absolute inset-0 bg-[#0A1329]/92 hero-diagonal-overlay" />
+      <div className="absolute inset-0 bg-[#0A1329]/75 hero-diagonal-overlay" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -123,7 +123,7 @@ export default function Hero({ formRef, quotePreset }) {
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 w-full max-w-[475px] mx-auto lg:ml-auto"
           >
-            <div className="bg-white/20 backdrop-blur-sm rounded-[26px] p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.55)] border border-white/60 ring-1 ring-inset ring-white/40">
+            <div className="bg-white/45 backdrop-blur-md rounded-[26px] p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.55)] border border-white/60 ring-1 ring-inset ring-white/40">
               <AnimatePresence mode="wait">
                 {submitted ? (
                   /* ESTADO DE CONFIRMACIÓN */
@@ -171,7 +171,7 @@ export default function Hero({ formRef, quotePreset }) {
                       </span>
                     </div>
 
-                    <h2 className="text-[24px] sm:text-[26px] font-extrabold text-white !tracking-wide leading-tight">
+                    <h2 className="text-[24px] sm:text-[26px] font-extrabold text-black/80 !tracking-wide leading-tight">
                       Cotiza tu proyecto
                     </h2>
 
