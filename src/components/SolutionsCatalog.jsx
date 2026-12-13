@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import plantaImg from "../assets/solutions-catalog/planta.jpeg";
-import upsImg from "../assets/solutions-catalog/ups.jpeg";
+import plantaImg from "../assets/solutions-catalog/planta.webp";
+import upsImg from "../assets/solutions-catalog/ups.webp";
 
 const solutions = [
   {

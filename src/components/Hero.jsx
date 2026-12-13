@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronDown, ShieldCheck, CheckCircle2 } from "lucide-react";
-import heroBg from "../assets/background-hero.png";
+import heroBg from "../assets/background-hero.webp";
 
 export default function Hero({ formRef, quotePreset }) {
   const [step, setStep] = useState(1);

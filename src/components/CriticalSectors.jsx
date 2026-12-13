@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-import sector1Img from "../assets/critical-sectors/1.png";
-import sector2Img from "../assets/critical-sectors/2.png";
-import sector3Img from "../assets/critical-sectors/3.png";
-import sector4Img from "../assets/critical-sectors/4.png";
-import sector5Img from "../assets/critical-sectors/5.png";
-import sector6Img from "../assets/critical-sectors/6.png";
+import sector1Img from "../assets/critical-sectors/1.webp";
+import sector2Img from "../assets/critical-sectors/2.webp";
+import sector3Img from "../assets/critical-sectors/3.webp";
+import sector4Img from "../assets/critical-sectors/4.webp";
+import sector5Img from "../assets/critical-sectors/5.webp";
+import sector6Img from "../assets/critical-sectors/6.webp";
 
 const sectors = [
   {
