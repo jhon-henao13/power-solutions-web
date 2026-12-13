@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 import step1Img from "../assets/3section/1.png";
-import step2Img from "../assets/3section/2.png";
-import step3Img from "../assets/3section/3.png";
-import step4Img from "../assets/3section/4.png";
+import step2Img from "../assets/3section/2.jpg";
+import step3Img from "../assets/3section/3.jpg";
+import step4Img from "../assets/3section/4.jpg";
 
 const steps = [
   {

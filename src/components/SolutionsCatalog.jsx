@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import plantaImg from "../assets/solutions-catalog/planta.jpeg";
+import upsImg from "../assets/solutions-catalog/ups.jpeg";
 
 const solutions = [
   {
@@ -7,7 +9,8 @@ const solutions = [
     quoteSolution: "Planta de Emergencia",
     badge: "20 - 3,600 kW",
     title: "Plantas de Emergencia",
-    placeholderLabel: "FOTO REAL: PLANTA DE ENERGÍA",
+    image: plantaImg,
+    imageAlt: "Planta de emergencia industrial",
     ctaText: "Cotizar Planta de Emergencia",
     kind: "generator",
     specs: [
@@ -31,7 +34,8 @@ const solutions = [
     quoteSolution: "UPS Industrial",
     badge: "1 - 1,200 kVA",
     title: "Sistemas UPS Industriales",
-    placeholderLabel: "FOTO REAL: UPS INDUSTRIAL INBUSTRONIC",
+    image: upsImg,
+    imageAlt: "Sistema UPS industrial",
     ctaText: "Cotizar UPS Industrial",
     kind: "ups",
     specs: [
@@ -52,121 +56,21 @@ const solutions = [
   },
 ];
 
-function PhotoPlaceholder({ kind, label }) {
+
+function SolutionImage({ src, alt }) {
   return (
-    <div
-      className="relative h-[225px] sm:h-[245px] w-full bg-[#091326] overflow-hidden flex flex-col items-center justify-center p-6 select-none"
-      style={{
-        backgroundImage: `
-          linear-gradient(135deg, rgba(255,255,255,0.03) 25%, transparent 25%),
-          linear-gradient(225deg, rgba(255,255,255,0.03) 25%, transparent 25%),
-          linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
-          linear-gradient(315deg, rgba(255,255,255,0.03) 25%, #091326 25%)
-        `,
-        backgroundPosition: "28px 0, 28px 0, 0 0, 0 0",
-        backgroundSize: "56px 56px",
-        backgroundRepeat: "repeat",
-      }}
-    >
-      {/* Brillo central sutil */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,58,110,0.28)_0%,transparent_72%)]" />
-
-      {/* Ilustración dummy temporal (reemplazar por <img src={...} /> al recibir fotos del cliente) */}
-      <motion.div
-        animate={{ y: [0, -4, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 mb-5 flex items-center justify-center"
-      >
-        {kind === "generator" ? (
-          <svg
-            viewBox="0 0 140 84"
-            className="w-32 sm:w-36 h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* Escape superior */}
-            <path
-              d="M34 18V7H46"
-              stroke="#64748B"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {/* Cuerpo principal de caseta */}
-            <rect
-              x="22"
-              y="18"
-              width="96"
-              height="52"
-              rx="8"
-              fill="#C81E2B"
-            />
-            {/* Puertas / rejillas */}
-            <rect
-              x="34"
-              y="28"
-              width="28"
-              height="32"
-              rx="3"
-              fill="#7F131B"
-              stroke="#E11D48"
-              strokeWidth="1.5"
-            />
-            <rect
-              x="72"
-              y="28"
-              width="34"
-              height="32"
-              rx="3"
-              fill="#7F131B"
-              stroke="#E11D48"
-              strokeWidth="1.5"
-            />
-            {/* Base */}
-            <rect x="18" y="70" width="104" height="6" rx="3" fill="#334155" />
-          </svg>
-        ) : (
-          <svg
-            viewBox="0 0 96 104"
-            className="w-24 sm:w-28 h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* Gabinete vertical UPS */}
-            <rect
-              x="22"
-              y="8"
-              width="52"
-              height="86"
-              rx="8"
-              fill="#1E293B"
-              stroke="#475569"
-              strokeWidth="2.5"
-            />
-            {/* Pantalla de onda */}
-            <rect x="30" y="18" width="36" height="22" rx="4" fill="#0F172A" />
-            <path
-              d="M34 29H41L44 23L48 35L51 29H62"
-              stroke="#38BDF8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {/* Módulos inferiores */}
-            <rect x="30" y="48" width="36" height="10" rx="2" fill="#334155" />
-            <rect x="30" y="63" width="36" height="10" rx="2" fill="#334155" />
-            <circle cx="60" cy="82" r="3" fill="#22C55E" />
-          </svg>
-        )}
-      </motion.div>
-
-      {/* Cápsula de etiqueta dummy */}
-      <span className="relative z-10 bg-black/55 backdrop-blur-md border border-white/10 text-slate-200 text-[10px] sm:text-[10.5px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full">
-        {label}
-      </span>
+    <div className="relative h-[325px] sm:h-[345px] w-full bg-[#091326] overflow-hidden">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091326]/35 via-transparent to-transparent" />
     </div>
   );
 }
+
 
 export default function SolutionsCatalog({ onSelectSolution }) {
   return (
@@ -213,9 +117,7 @@ export default function SolutionsCatalog({ onSelectSolution }) {
             >
               <div>
                 {/* Área superior de fotografía */}
-                <div className="overflow-hidden transition-transform duration-500 group-hover:[&>div>div:first-child]:scale-105">
-                  <PhotoPlaceholder kind={item.kind} label={item.placeholderLabel} />
-                </div>
+                <SolutionImage src={item.image} alt={item.imageAlt} />
 
                 {/* Cuerpo de especificaciones */}
                 <div className="p-6 sm:p-8">
