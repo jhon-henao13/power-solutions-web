@@ -58,7 +58,7 @@ export default function Hero({ formRef, quotePreset }) {
         style={{ backgroundImage: `url(${heroBg})` }}
       />
       {/* Overlay oscuro general derecho */}
-      <div className="absolute inset-0 bg-[#0A1329]/55" />
+      <div className="absolute inset-0 bg-[#0A1329]/45" />
       {/* Overlay azul marino profundo con corte diagonal izquierdo */}
       <div className="absolute inset-0 bg-[#0A1329]/75 hero-diagonal-overlay" />
 
@@ -177,7 +177,7 @@ export default function Hero({ formRef, quotePreset }) {
 
                     {/* 1. ALCANCE */}
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+                      <label className="block text-[10px] font-extrabold tracking-wider text-black uppercase">
                         1. ALCANCE
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -191,7 +191,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2.5 px-3 rounded-full text-[11.5px] font-bold transition-all cursor-pointer border ${
                                 active
                                   ? "bg-[#0E1A35] text-white border-[#0E1A35] shadow-xs"
-                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
+                                  : "bg-white/75 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
@@ -203,7 +203,7 @@ export default function Hero({ formRef, quotePreset }) {
 
                     {/* 2. SOLUCIÓN / EQUIPO */}
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+                      <label className="block text-[10px] font-extrabold tracking-wider text-black uppercase">
                         2. SOLUCIÓN / EQUIPO
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -221,7 +221,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2.5 px-2 rounded-2xl text-[11px] font-bold leading-tight whitespace-pre-line transition-all cursor-pointer border ${
                                 active
                                   ? "bg-white text-[#0E1A35] border-[#D11D27] ring-1 ring-[#D11D27]"
-                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
+                                  : "bg-white/75 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item.label}
@@ -233,7 +233,7 @@ export default function Hero({ formRef, quotePreset }) {
 
                     {/* 3. CAPACIDAD ESTIMADA */}
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+                      <label className="block text-[10px] font-extrabold tracking-wider text-black uppercase">
                         3. CAPACIDAD ESTIMADA
                       </label>
                       <div className="relative">
@@ -254,7 +254,7 @@ export default function Hero({ formRef, quotePreset }) {
 
                     {/* 4. COMBUSTIBLE */}
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+                      <label className="block text-[10px] font-extrabold tracking-wider text-black uppercase">
                         4. COMBUSTIBLE
                       </label>
                       <div className="grid grid-cols-4 gap-1.5">
@@ -268,7 +268,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2 px-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${
                                 active
                                   ? "bg-[#D11D27] text-white border-[#D11D27]"
-                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
+                                  : "bg-white/75 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
@@ -280,7 +280,7 @@ export default function Hero({ formRef, quotePreset }) {
 
                     {/* ETAPA DEL PROYECTO */}
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+                      <label className="block text-[10px] font-extrabold tracking-wider text-black uppercase">
                         ETAPA DEL PROYECTO
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -294,7 +294,7 @@ export default function Hero({ formRef, quotePreset }) {
                               className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border truncate ${
                                 active
                                   ? "bg-[#0E1A35] text-white border-[#0E1A35]"
-                                  : "bg-white/55 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
+                                  : "bg-white/75 text-[#0E1A35] border-slate-900/10 hover:bg-white/80"
                               }`}
                             >
                               {item}
@@ -428,7 +428,7 @@ export default function Hero({ formRef, quotePreset }) {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block text-[12px] font-bold text-[#1E9E5A] hover:underline"
+                        className="inline-block text-[12px] font-bold text-[#00ff78] hover:underline"
                       >
                         ¿Urgente? Escríbenos directo por WhatsApp Business
                       </a>

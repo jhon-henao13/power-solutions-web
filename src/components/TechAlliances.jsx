@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, AlertTriangle, Wrench, Plus } from "lucide-react";
 
 import industronicLogo from "../assets/tech-alliances/industronic.png";
+import cummisLogo from "../assets/tech-alliances/cummins.webp";
 import leroySomerLogo from "../assets/tech-alliances/leroy-somer.png";
 import listerPetterLogo from "../assets/tech-alliances/lister-petter.png";
 import stamfordLogo from "../assets/tech-alliances/stamford.png";
@@ -18,7 +19,7 @@ const primaryPartners = [
   {
     id: "cummins",
     name: "Cummins",
-    logo: null, // Reemplazar por cumminsLogo si agregas cummins.png en tech-alliances/
+    logo: cummisLogo,
     role: "Motores y Generación",
   },
   {
@@ -120,7 +121,7 @@ export default function TechAlliances() {
                   src={partner.logo}
                   alt={partner.name}
                   loading="lazy"
-                  className="max-h-10 sm:max-h-11 max-w-[165px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-10 sm:max-h-16 max-w-[175px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               ) : (
                 /* Marca tipográfica limpia para Cummins cuando no hay PNG adicional */
