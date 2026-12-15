@@ -117,8 +117,7 @@ function SectorCard({ item, onSelectSector, className = "", index = 0 }) {
         }
       }}
       className={`group relative rounded-[24px] overflow-hidden bg-[#0A1329] border border-slate-900/10 shadow-[0_14px_34px_-14px_rgba(10,19,41,0.28)] hover:shadow-[0_24px_48px_-14px_rgba(10,19,41,0.42)] cursor-pointer select-none transition-all duration-300 ${className}`}
-    >
-      {/* Fotografía de fondo con zoom suave */}
+    >      
       <img
         src={item.image}
         alt={item.alt}
@@ -126,7 +125,6 @@ function SectorCard({ item, onSelectSector, className = "", index = 0 }) {
         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
       />
 
-      {/* Degradado direccional para máxima legibilidad */}
       <div
         className={`absolute inset-0 transition-opacity duration-300 ${
           isCompact

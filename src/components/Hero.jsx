@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronDown, ShieldCheck, CheckCircle2 } from "lucide-react";
 import heroBg from "../assets/background-hero.webp";
 
-export default function Hero({ formRef, quotePreset }) {
+export default function Hero({ formRef, quotePreset, onQuoteSuccess }) {
   const [step, setStep] = useState(1);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   // Estado Paso 1 (valores iniciales idénticos a la imagen 1)
   const [quoteData, setQuoteData] = useState({
@@ -25,9 +26,48 @@ export default function Hero({ formRef, quotePreset }) {
     setQuoteData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+
+    const payload = {
+      ...quoteData,
+      sourceUrl: window.location.href,
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      const endpoint = import.meta.env.VITE_LEAD_ENDPOINT;
+      if (!endpoint) {
+        throw new Error("Falta configurar VITE_LEAD_ENDPOINT");
+      }
+
+      await fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "quote_submitted",
+        solucion: quoteData.solucion,
+        alcance: quoteData.alcance,
+        etapa: quoteData.etapa,
+      });
+
+      if (onQuoteSuccess) {
+        onQuoteSuccess(payload);
+      }
+    } catch (err) {
+      setSubmitError(
+        "No pudimos registrar tu envío automáticamente. Puedes escribirnos directo por WhatsApp."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // Mapeo limpio para el resumen del Paso 2
@@ -46,7 +86,6 @@ export default function Hero({ formRef, quotePreset }) {
     if (quotePreset && Object.keys(quotePreset).length > 0) {
       setQuoteData((prev) => ({ ...prev, ...quotePreset }));
       setStep(1);
-      setSubmitted(false);
     }
   }, [quotePreset]);
 
@@ -125,35 +164,7 @@ export default function Hero({ formRef, quotePreset }) {
           >
             <div className="bg-white/45 backdrop-blur-md rounded-[26px] p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.55)] border border-white/60 ring-1 ring-inset ring-white/40">
               <AnimatePresence mode="wait">
-                {submitted ? (
-                  /* ESTADO DE CONFIRMACIÓN */
-                  <motion.div
-                    key="submitted"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="py-10 text-center space-y-4"
-                  >
-                    <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                      <CheckCircle2 className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl font-extrabold text-[#0E1A35]">
-                      ¡Solicitud recibida!
-                    </h3>
-                    <p className="text-sm text-slate-600 max-w-xs mx-auto">
-                      Un ingeniero especialista analizará tu requerimiento ({quoteData.solucion}) y te contactará en menos de 60 minutos.
-                    </p>
-                    <button
-                      onClick={() => {
-                        setSubmitted(false);
-                        setStep(1);
-                      }}
-                      className="mt-4 text-xs font-bold text-[#D11D27] hover:underline"
-                    >
-                      Cotizar otro proyecto
-                    </button>
-                  </motion.div>
-                ) : step === 1 ? (
+                {step === 1 ? (
                   /* ================= PASO 1 DE 2 ================= */
                   <motion.div
                     key="step1"
@@ -387,6 +398,12 @@ export default function Hero({ formRef, quotePreset }) {
                         className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-[13px] text-[#0E1A35] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0E1A35] transition-colors"
                       />
 
+                      {submitError && (
+                        <p className="text-xs font-semibold text-[#D11D27] bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                          {submitError}
+                        </p>
+                      )}
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <input
                           type="tel"
@@ -413,9 +430,10 @@ export default function Hero({ formRef, quotePreset }) {
                         whileHover={{ scale: 1.01 }}
                         whileTap={{ scale: 0.99 }}
                         type="submit"
-                        className="w-full bg-[#D11D27] hover:bg-[#B3151E] text-white font-bold text-[14px] py-3.5 rounded-full flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#D11D27]/25 cursor-pointer"
+                        disabled={submitting}
+                        className="w-full bg-[#D11D27] hover:bg-[#B3151E] disabled:opacity-60 text-white font-bold text-[14px] py-3.5 rounded-full flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#D11D27]/25 cursor-pointer"
                       >
-                        <span>Hablar con un ingeniero</span>
+                        <span>{submitting ? "Enviando..." : "Hablar con un ingeniero"}</span>
                         <ArrowRight className="w-4 h-4" />
                       </motion.button>
                     </div>
